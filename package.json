@@ -1,0 +1,26 @@
+{
+  "name": "crispr",
+  "version": "1.0.0",
+  "description": "Hold-to-talk voice-to-text desktop app powered by Sarvam AI",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "cross-env NODE_ENV=development electron ."
+  },
+  "keywords": [
+    "electron",
+    "voice-to-text",
+    "sarvam",
+    "dictation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "uiohook-napi": "^1.5.4"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.1"
+  }
+}

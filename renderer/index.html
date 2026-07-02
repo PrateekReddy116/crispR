@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CrispR</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; background: transparent; font-family: "Segoe UI", system-ui, sans-serif; }
+    .bar {
+      width: 320px; height: 48px; display: flex; align-items: center; justify-content: center;
+      gap: 12px; border-radius: 999px; background: rgba(15,15,25,0.92);
+      border: 1px solid rgba(129,140,248,0.4); opacity: 0; transition: opacity 0.15s;
+    }
+    .bar.visible { opacity: 1; }
+    .bar.done { border-color: rgba(52,211,153,0.5); }
+    .bar.error { border-color: rgba(248,113,113,0.5); }
+    .waveform { display: flex; gap: 3px; align-items: center; height: 20px; }
+    .waveform span { width: 3px; height: 6px; border-radius: 2px; background: #818cf8; }
+    .waveform.recording span { animation: p 0.8s ease-in-out infinite; }
+    .waveform.recording span:nth-child(2) { animation-delay: .1s; }
+    .waveform.recording span:nth-child(3) { animation-delay: .2s; }
+    .waveform.recording span:nth-child(4) { animation-delay: .3s; }
+    .waveform.recording span:nth-child(5) { animation-delay: .4s; }
+    @keyframes p { 50% { height: 16px; } }
+    .label { font-size: 13px; color: #e2e8f0; }
+    .label.done { color: #6ee7b7; }
+    .label.error { color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <div id="bar" class="bar">
+    <div id="waveform" class="waveform idle">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <span id="label" class="label"></span>
+  </div>
+  <script src="recorder.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
